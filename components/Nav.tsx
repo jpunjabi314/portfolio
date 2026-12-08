@@ -12,7 +12,7 @@ export default function Nav() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.getAttribute("data-section") ?? entry.target.id);
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
@@ -20,6 +20,8 @@ export default function Nav() {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
+    const hero = document.querySelector("[data-section]");
+    if (hero) observer.observe(hero);
     return () => observer.disconnect();
   }, []);
 

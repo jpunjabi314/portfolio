@@ -41,7 +41,7 @@ export default function Hero() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 128]);
 
   return (
-    <div ref={ref} className="pt-16">
+    <div ref={ref} data-section="about" className="pt-16">
       <div className="grid min-h-[calc(100svh-128px)] items-center gap-12 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-24">
         <motion.div data-m style={{ x: nameX }}>
           <h1 aria-label={site.name} className="text-display font-extrabold text-ink">
@@ -49,13 +49,22 @@ export default function Hero() {
             <Letters word="Punjabi" delay={0.35} />
           </h1>
           <motion.div data-m initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7, ease }}>
-            <p className="mt-8 max-w-[48ch] text-xl text-body">Incoming at John Hancock and IBM. Computer engineering at Boston University.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <p className="mt-8 text-xl text-body">
+              <span className="block">Incoming at John Hancock and IBM.</span>
+              <span className="block">Computer engineering at Boston University.</span>
+            </p>
+            <div className="mt-8 grid max-w-[360px] grid-cols-2 gap-3 text-center text-sm sm:flex sm:max-w-none sm:flex-wrap sm:text-base">
               <Magnetic>
-                <a href="#projects" className="block rounded-sm bg-cobalt px-8 py-4 font-bold text-page hover:bg-ink">See my projects</a>
+                <a href="#projects" className="block rounded-sm bg-cobalt px-5 py-3 font-bold text-page hover:bg-ink">See my projects</a>
               </Magnetic>
               <Magnetic>
-                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-ink px-8 py-4 font-bold text-ink hover:bg-ink hover:text-page">Open resume</a>
+                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-ink px-5 py-3 font-bold text-ink hover:bg-ink hover:text-page">Open resume</a>
+              </Magnetic>
+              <Magnetic>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-ink px-5 py-3 font-bold text-ink hover:bg-ink hover:text-page">LinkedIn</a>
+              </Magnetic>
+              <Magnetic>
+                <a href={site.github} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-ink px-5 py-3 font-bold text-ink hover:bg-ink hover:text-page">GitHub</a>
               </Magnetic>
             </div>
           </motion.div>

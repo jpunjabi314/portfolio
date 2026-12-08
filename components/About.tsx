@@ -5,8 +5,10 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { lifePhotos } from "@/data/site";
 import { Heading, Rise } from "./motion";
 
-const bio =
-  "I'm a computer engineering student at Boston University and a platform engineer at Livelo. I like owning things end to end, from a Rust proxy or an Arduino circuit to the booking system a business runs on. Away from the keyboard I cook, travel and stargaze.";
+const bio = [
+  "I am majoring in Computer Engineering at Boston University, with a concentration in Machine Learning and a minor in Business Administration & Management. I am passionate about building innovative projects that bridge the gap between technical complexity and real-world impact.",
+  "My experience spans software development, hardware engineering, and advanced research.",
+];
 
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
@@ -36,33 +38,41 @@ function Row({ photos, from, to }: { photos: typeof lifePhotos; from: string; to
 }
 
 const life = [
-  { title: "Cooking", text: "The thing I'll happily keep talking about." },
-  { title: "Travelling", text: "From a semester in Sydney: Uluru, the Great Barrier Reef, Melbourne and New Zealand, with plenty of hiking." },
-  { title: "Stargazing", text: "Looking up, whenever the sky is dark enough." },
-  { title: "Languages", text: "English and Hindi." },
+  { title: "Cooking", text: "Enjoy trying new flavor combinations" },
+  { title: "Travelling", text: "Spent a semester in Sydney, travelled to Uluru, the Great Barrier Reef, Melbourne and New Zealand, with plenty of hiking" },
+  { title: "Stargazing / Astronomy", text: "Looking up and learning more about the stars" },
+  { title: "Languages", text: "English & Hindi" },
 ];
 
 export default function About() {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
-  const words = bio.split(" ");
+  const paragraphs = bio.map((text) => text.split(" "));
+  const total = paragraphs.flat().length;
 
   return (
     <section id="about" className="scroll-mt-16 py-16 lg:py-32">
       <div className="px-6 lg:px-24">
         <Heading className="text-ink">About</Heading>
-        <p ref={ref} className="mt-8 max-w-[24ch] text-2xl font-bold text-ink lg:max-w-[28ch] lg:text-3xl">
-          {words.map((word, i) => (
-            <Word key={i} word={word} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-          ))}
-        </p>
+        <div ref={ref} className="mt-8 max-w-[44ch] space-y-6 text-xl font-bold text-ink lg:text-2xl">
+          {paragraphs.map((words, p) => {
+            const before = paragraphs.slice(0, p).flat().length;
+            return (
+              <p key={p}>
+                {words.map((word, i) => (
+                  <Word key={i} word={word} progress={scrollYProgress} range={[(before + i) / total, (before + i + 1) / total]} />
+                ))}
+              </p>
+            );
+          })}
+        </div>
 
         <div className="mt-24 grid gap-16 lg:grid-cols-2">
           <div>
             <h3 className="text-xl font-bold text-ink">Outside of code</h3>
             <dl className="mt-6">
               {life.map((item, i) => (
-                <Rise key={item.title} delay={i * 0.08} className="grid grid-cols-[128px_minmax(0,1fr)] gap-4 border-t border-line py-4">
+                <Rise key={item.title} delay={i * 0.08} className="grid grid-cols-[128px_minmax(0,1fr)] sm:grid-cols-[200px_minmax(0,1fr)] gap-4 border-t border-line py-4">
                   <dt className="font-bold text-cobalt">{item.title}</dt>
                   <dd>{item.text}</dd>
                 </Rise>
@@ -72,9 +82,9 @@ export default function About() {
           <Rise>
             <h3 className="text-xl font-bold text-ink">Education</h3>
             <div className="mt-6 border-t border-line py-4">
-              <p className="font-bold text-ink">Boston University, class of May 2028</p>
-              <p>B.S. Computer Engineering, concentration in Machine Learning, minor in Business Administration and Management.</p>
-              <p className="mt-2 text-sm text-muted">Coursework: data structures and algorithms, software engineering, probability, statistics and data science.</p>
+              <p className="font-bold text-ink">Boston University</p>
+              <p className="text-sm font-medium text-cobalt">Expected graduation May 2028</p>
+              <p className="mt-2">B.S. Computer Engineering, concentration in Machine Learning, minor in Business Administration and Management.</p>
             </div>
             <div className="border-t border-line py-4">
               <p className="font-bold text-ink">University of Sydney, January to June 2026</p>

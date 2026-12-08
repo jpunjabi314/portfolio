@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { site } from "@/data/site";
+import preview from "@/public/images/resume-preview.png";
 import { Heading, Magnetic, Rise } from "./motion";
 
 export default function Resume() {
@@ -27,7 +28,6 @@ export default function Resume() {
         <div>
           <Heading>Resume</Heading>
           <Rise>
-            <p className="mt-6 max-w-[40ch] text-xl">One page covering education, experience, projects and skills.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Magnetic>
                 <a href={site.resume} target="_blank" rel="noopener noreferrer" className="block rounded-sm bg-cobalt px-8 py-4 font-bold">Open resume (PDF)</a>
@@ -35,11 +35,17 @@ export default function Resume() {
               <Magnetic>
                 <a href={`mailto:${site.email}`} className="block rounded-sm border border-page px-8 py-4 font-bold">Email me</a>
               </Magnetic>
+              <Magnetic>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-page px-8 py-4 font-bold">LinkedIn</a>
+              </Magnetic>
+              <Magnetic>
+                <a href={site.github} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-page px-8 py-4 font-bold">GitHub</a>
+              </Magnetic>
             </div>
           </Rise>
         </div>
         <motion.a data-m href={site.resume} target="_blank" rel="noopener noreferrer" style={{ rotateX, rotateY }} className="block">
-          <Image src="/images/resume-preview.png" alt="First page of Jatin Punjabi's resume" width={1105} height={1430} sizes="440px" className="h-auto w-full rounded-sm" />
+          <Image src={preview} alt="First page of Jatin Punjabi's resume" sizes="440px" className="h-auto w-full rounded-sm" />
         </motion.a>
       </div>
       <footer className="flex flex-wrap gap-8 border-t border-muted px-6 py-8 text-sm lg:px-24">

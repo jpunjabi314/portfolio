@@ -7,6 +7,7 @@ export type Project = {
   summary: string;
   bullets: string[];
   image: string;
+  imageLeft?: boolean;
   tags: string[];
   link?: string;
   linkLabel?: string;
@@ -43,6 +44,7 @@ export const projects: Project[] = [
       "Built in phases against a real Supabase schema, each verified live before moving on. Internal tool under NDA.",
     ],
     image: "/images/livelo-admin-site.png",
+    imageLeft: true,
     tags: ["Next.js", "React", "TypeScript", "Supabase", "Stripe", "Postmark", "Twilio", "Nominatim"],
   },
   {

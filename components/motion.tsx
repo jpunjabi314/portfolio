@@ -45,7 +45,7 @@ export function Magnetic({ children }: { children: React.ReactNode }) {
   return (
     <motion.span
       data-m
-      className="inline-block"
+      className="block sm:inline-block"
       style={{ x: sx, y: sy }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
