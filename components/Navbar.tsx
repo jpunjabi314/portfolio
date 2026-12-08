@@ -89,8 +89,8 @@ export default function Navbar() {
   const linkClass = (active: boolean, size: "sm" | "lg") =>
     `${size === "sm" ? "text-sm" : "block text-lg"} font-medium transition-colors ${
       active
-        ? "text-cyan-600 dark:text-cyan-400"
-        : "text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400"
+        ? "text-cyan-700 dark:text-cyan-400"
+        : "text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400"
     }`;
 
   return (
@@ -120,7 +120,7 @@ export default function Navbar() {
               href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"
             >
               <FileText size={14} /> Resume
             </a>
@@ -129,7 +129,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="z-50 relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all border border-slate-200 dark:border-white/5 flex items-center justify-center min-w-[38px] min-h-[38px]"
+            className="z-50 relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-700 dark:hover:text-cyan-400 transition-all border border-slate-200 dark:border-white/5 flex items-center justify-center min-w-[38px] min-h-[38px]"
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -138,7 +138,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpenPath(isMobileMenuOpen ? null : pathname)}
-            className="md:hidden z-50 relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all border border-slate-200 dark:border-white/5 flex items-center justify-center"
+            className="md:hidden z-50 relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-700 dark:hover:text-cyan-400 transition-all border border-slate-200 dark:border-white/5 flex items-center justify-center"
             aria-label="Toggle mobile menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -169,7 +169,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="flex items-center gap-2 text-lg font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            className="flex items-center gap-2 text-lg font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"
           >
             <FileText size={16} /> Resume
           </a>

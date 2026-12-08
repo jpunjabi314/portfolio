@@ -2,7 +2,8 @@ export const site = {
   name: "Jatin Punjabi",
   url: "https://jatinpunjabi.com",
   title: "Jatin Punjabi | Portfolio",
-  tagline: "Computer Engineering Student at Boston University",
+  role: "Platform Engineer",
+  company: "Livelo",
   description:
     "Computer Engineering student at Boston University and Platform Engineer at Livelo. Full-stack projects, research, and hardware builds.",
   email: "jpunjabi314@gmail.com",

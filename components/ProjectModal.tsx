@@ -66,7 +66,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
         className="relative w-full max-w-5xl max-h-[90vh] flex flex-col md:flex-row bg-white dark:bg-slate-900 rounded-3xl md:rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-200 dark:border-white/10"
       >
-        <div className="relative md:w-1/2 h-64 md:h-auto bg-slate-100 dark:bg-slate-800 shrink-0 flex items-center justify-center p-6 md:p-10 border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/10">
+        <div className="relative md:w-1/2 h-40 sm:h-56 md:h-auto bg-slate-100 dark:bg-slate-800 shrink-0 flex items-center justify-center p-4 sm:p-6 md:p-10 border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/10">
           <div className="relative w-full h-full max-h-[50vh] md:max-h-[70vh]">
             <Image
               src={project.image}
@@ -78,7 +78,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
           </div>
         </div>
 
-        <div className="relative md:w-1/2 flex flex-col max-h-full">
+        <div className="relative md:w-1/2 flex flex-col flex-1 min-h-0">
           <div className="absolute top-0 right-0 z-10 p-4 md:p-6">
             <button
               ref={closeRef}
@@ -91,14 +91,14 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
             </button>
           </div>
 
-          <div className="p-8 md:p-12 overflow-y-auto custom-scrollbar flex-grow">
+          <div className="p-6 sm:p-8 md:p-12 overflow-y-auto custom-scrollbar flex-1 min-h-0">
             <h3 id={titleId} className="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-6 pr-12 leading-tight">
               {project.title}
             </h3>
 
             <div className="flex flex-wrap gap-2 mb-8">
               {project.tags.map((tag) => (
-                <span key={tag} className="text-sm font-semibold text-cyan-600 dark:text-cyan-400 bg-cyan-100/50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 px-4 py-1.5 rounded-full">
+                <span key={tag} className="text-sm font-semibold text-cyan-700 dark:text-cyan-400 bg-cyan-100/50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 px-4 py-1.5 rounded-full">
                   {tag}
                 </span>
               ))}
@@ -124,13 +124,13 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold transition-all hover:shadow-lg hover:shadow-cyan-500/25 dark:hover:shadow-cyan-400/25 hover:bg-cyan-600 dark:hover:bg-cyan-400 dark:hover:text-slate-900"
+                className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold transition-all hover:shadow-lg hover:shadow-cyan-500/25 dark:hover:shadow-cyan-400/25 hover:bg-cyan-700 dark:hover:bg-cyan-400 dark:hover:text-slate-900"
               >
                 {project.linkLabel ?? "View Project"}
                 <ArrowRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
             ) : (
-              <span className="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 font-bold border border-slate-200 dark:border-white/10">
+              <span className="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 font-bold border border-slate-200 dark:border-white/10">
                 Internal Tool — Not Publicly Available
               </span>
             )}

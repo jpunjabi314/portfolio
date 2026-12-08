@@ -45,9 +45,9 @@ export default function Terminal({ onExit }: { onExit: () => void }) {
       <div className="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-500/50" /><div className="w-3 h-3 rounded-full bg-yellow-500/50" /><div className="w-3 h-3 rounded-full bg-green-500/50" /></div>
-          <span className="text-slate-500 text-xs ml-4">guest@jatin-dev: ~</span>
+          <span className="text-slate-400 text-xs ml-4">guest@jatin-dev: ~</span>
         </div>
-        <button onClick={onExit} className="text-slate-500 hover:text-white transition-colors"><X size={18} /></button>
+        <button onClick={onExit} className="text-slate-400 hover:text-white transition-colors"><X size={18} /></button>
       </div>
       <div ref={containerRef} className="flex-grow overflow-y-auto custom-scrollbar pr-2 space-y-1">
         {history.map((line, i) => <div key={i} className="leading-relaxed opacity-90">{line}</div>)}

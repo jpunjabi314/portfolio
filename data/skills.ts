@@ -5,10 +5,10 @@ export const skillGroups = [
   },
   {
     title: "Frameworks & Tech",
-    skills: ["Node.js", "Express.js", "React", "Next.js", "Firebase", "Cloud Firestore", "OpenAI API", "Arduino"],
+    skills: ["Node.js", "Express.js", "React", "Next.js", "Firebase", "Cloud Firestore", "SciKit-Learn", "OpenAI API", "Arduino"],
   },
   {
     title: "Developer Tools",
-    skills: ["Git/GitHub", "VS Code", "Xcode", "PyCharm", "IntelliJ", "Vercel", "OnShape", "Figma", "Jira", "ServiceNow", "Microsoft Office"],
+    skills: ["Git/GitHub", "VS Code", "Xcode", "PyCharm", "IntelliJ", "Vercel", "OnShape", "Figma", "Jira", "ServiceNow", "Microsoft Office", "Claude Code", "Cursor"],
   },
 ];

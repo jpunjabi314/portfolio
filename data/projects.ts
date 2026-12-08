@@ -3,6 +3,7 @@ export type Project = {
   summary: string;
   bullets: string[];
   image: string;
+  imagePosition?: "top" | "center";
   tags: string[];
   link?: string;
   linkLabel?: string;
@@ -73,7 +74,8 @@ export const projects: Project[] = [
     title: "DeepVerify",
     summary: "Backend proxy that intercepts media in transit and flags deepfakes with a live authenticity score before content reaches users.",
     bullets: [
-      "Built a Rust reverse proxy with an asynchronous scoring pipeline in front of a self-hosted detector.",
+      "Built a Rust reverse proxy with an asynchronous scoring pipeline in front of a self-hosted detector, decoupling media delivery from deepfake scoring.",
+      "Resolves a verification badge in ~2,000ms via an asynchronous background job, with results synced through Supabase.",
       "Diagnosed a critical recall failure (0% recall) and swapped in a CLIP-based classifier, reaching 94% recall and 79% accuracy on a 100-image test set.",
       "Integrated a WebAssembly verification badge, a Cloudflare Worker, and a real-time React dashboard to surface results client-side without adding latency.",
     ],
@@ -94,26 +96,34 @@ export const projects: Project[] = [
   },
   {
     title: "Color Sorter",
-    summary: "Fully automated candy-sorting prototype built with Arduino and C++, delivered within a $200 budget.",
+    summary: "Fully automated candy-sorting device (\"Robo Rainbow\") built with a team of 4 for an engineering design course, delivered within a $200 budget.",
     bullets: [
-      "Dual-motor system with color sensors to sort candy automatically.",
-      "Custom-fabricated housing designed with CAD and 3D printing.",
+      "Sorts a full box of Skittles (~22 candies) in about 2 minutes in a 12 × 18 in. footprint, well under the client's 25 × 25 in. limit.",
+      "Hardware: TCS34725 color sensor (reads brightness as well as color, which separated similar colors like yellow and orange), a 28-BYJ48 stepper motor with ULN2003 driver, an SG90 servo, a 16×2 LCD, and an Arduino Uno programmed in C++.",
+      "Solved the hardest software problem, robust color classification, by switching to normalized sensor values.",
+      "Housing designed in CAD and built with 3D printing, laser cutting, and a mitersaw; color-labeled compartments and an LCD readout support color-blind users.",
+      "Evaluated honestly: accuracy held for about the first minute, then degraded as the motors ran and became unstable by 4 minutes. The report analyzes why and proposes fixes.",
     ],
     image: "/images/sorter.jpeg",
-    tags: ["C++", "Arduino", "CAD", "TinkerCad"],
-    link: "https://drive.google.com/file/d/1QZb6wiIxoDFaBGV2CJGsetW22KAYFtMn/view?usp=sharing",
+    imagePosition: "center",
+    tags: ["C++", "Arduino", "CAD", "TinkerCad", "3D Printing"],
+    link: "/reports/color-sorter-report.pdf",
     linkLabel: "View Project Report",
   },
   {
     title: "Temperature Sensor Box",
-    summary: "Temperature monitoring system with real-time readings and alerts outside an 80ºF–90ºF range.",
+    summary: "Room temperature monitor with a live LCD readout and an alarm outside an 80ºF–90ºF comfort range, designed and built end-to-end.",
     bullets: [
-      "Built with a microcontroller, TMP36 sensor, LCD, LEDs, and a piezo buzzer.",
-      "Gained experience in CAD design, circuit assembly, and microcontroller programming.",
+      "Built around an Arduino microcontroller, TMP36 sensor, 2×16 LCD, red/green LEDs, a piezo buzzer, and a 9V battery with a rocker switch.",
+      "The red LED blinks and the buzzer sounds when the temperature leaves the 80ºF–90ºF range.",
+      "Assembled with soldering, twist nuts, and spade connectors inside a CAD-designed ABS enclosure with a 3D-printed battery holder.",
+      "Evaluated its own limits: about 6 hours of battery life, loose-wiring risk, and a bulky size. The report proposes a rechargeable battery, smaller and sturdier materials, and tidier wiring.",
+      "An introduction to engineering practice: sketching, CAD, soldering, circuit assembly, and microcontroller programming.",
     ],
     image: "/images/tempsensor.png",
+    imagePosition: "center",
     tags: ["Arduino", "C++", "OnShape", "Circuit Design", "Soldering"],
-    link: "https://drive.google.com/file/d/1hOWGOCMHzZmpdBrY6behv4qb9dZarITA/view?usp=sharing",
+    link: "/reports/temperature-sensor-box-report.pdf",
     linkLabel: "View Project Report",
   },
   {

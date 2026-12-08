@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal as TerminalIcon, Mail } from "lucide-react";
+import { Terminal as TerminalIcon, Mail, ArrowRight, FileText } from "lucide-react";
 import Terminal from "./Terminal";
 import { site } from "@/data/site";
 
@@ -18,7 +19,7 @@ export default function Hero() {
   const [showTerminal, setShowTerminal] = useState(false);
 
   return (
-    <section id="hero" className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
+    <section id="hero" className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-12 overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="container mx-auto px-6 z-10 flex flex-col items-center justify-center min-h-[500px]">
@@ -40,18 +41,30 @@ export default function Hero() {
               </div>
               
               <h1 className="text-5xl md:text-8xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">Jatin Punjabi</h1>
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-10 font-light leading-relaxed">
+              <p className="text-2xl md:text-3xl text-slate-700 dark:text-slate-300 mb-2 font-light leading-relaxed">
+                {site.role} @ <span className="text-slate-900 dark:text-white font-semibold">{site.company}</span>
+              </p>
+              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 font-light leading-relaxed">
                 Computer Engineering Student @ <span className="text-slate-900 dark:text-white font-medium">Boston University</span>
               </p>
 
-              <div className="flex flex-wrap justify-center gap-3 mb-10">
-                <a href={`mailto:${site.email}`} className="flex items-center gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white font-bold rounded-xl hover:border-cyan-500/50 transition-all"><Mail size={18} /> Email</a>
-                <a href={site.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white font-bold rounded-xl hover:border-cyan-500/50 transition-all"><GithubIcon size={18} /> GitHub</a>
-                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white font-bold rounded-xl hover:border-cyan-500/50 transition-all"><LinkedinIcon size={18} /> LinkedIn</a>
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
+                <Link href="/projects" className="group flex items-center gap-2 px-5 sm:px-7 py-3.5 bg-cyan-700 dark:bg-cyan-500 text-white dark:text-slate-950 font-bold rounded-xl hover:bg-cyan-800 dark:hover:bg-cyan-400 transition-all shadow-lg active:scale-95">
+                  View Projects <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 sm:px-7 py-3.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-bold rounded-xl hover:border-cyan-500/60 transition-all active:scale-95">
+                  <FileText size={18} /> Resume
+                </a>
               </div>
 
-              <button onClick={() => setShowTerminal(true)} className="flex items-center gap-2 px-10 py-4 bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 font-black rounded-2xl hover:bg-cyan-700 dark:hover:bg-cyan-400 transition-all active:scale-95 shadow-xl uppercase text-xs tracking-widest">
-                <TerminalIcon size={18} /> Launch Dev Terminal
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+                <a href={`mailto:${site.email}`} className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><Mail size={16} /> Email</a>
+                <a href={site.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><GithubIcon size={16} /> GitHub</a>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><LinkedinIcon size={16} /> LinkedIn</a>
+              </div>
+
+              <button onClick={() => setShowTerminal(true)} className="flex items-center gap-2 px-5 py-2.5 font-mono text-sm text-slate-600 dark:text-slate-400 border border-dashed border-slate-300 dark:border-white/20 rounded-xl hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/60 transition-all">
+                <TerminalIcon size={16} /> Launch Dev Terminal
               </button>
             </motion.div>
           ) : (

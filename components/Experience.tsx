@@ -13,15 +13,20 @@ export default function Experience() {
               <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">{exp.role}</h3>
-                  <p className="text-cyan-600 dark:text-cyan-400 font-medium">{exp.company}</p>
+                  <p className="text-cyan-700 dark:text-cyan-400 font-medium">{exp.company}</p>
                 </div>
-                <span className="text-sm text-slate-500 dark:text-slate-400 mt-2 md:mt-0 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full whitespace-nowrap">
+                <span className="text-sm text-slate-600 dark:text-slate-400 mt-2 md:mt-0 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full whitespace-nowrap">
                   {exp.period}
                 </span>
               </div>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                {exp.description}
-              </p>
+              <ul className="space-y-2.5">
+                {exp.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

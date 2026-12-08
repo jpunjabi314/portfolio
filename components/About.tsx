@@ -17,7 +17,7 @@ export default function About() {
           <div className="grid md:grid-cols-2 gap-12 text-slate-700 dark:text-slate-400 leading-relaxed text-lg">
             <p>
               I am majoring in Computer Engineering at Boston University, with a concentration in 
-              <span className="text-cyan-600 dark:text-cyan-400 font-semibold"> Machine Learning</span> and a minor in 
+              <span className="text-cyan-700 dark:text-cyan-400 font-semibold"> Machine Learning</span> and a minor in 
               <span className="text-slate-900 dark:text-white font-medium"> Business Administration & Management</span>. 
               I am passionate about building innovative projects that bridge the gap between technical complexity 
               and real-world impact.

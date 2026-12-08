@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
         <div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">Jatin Punjabi</h3>
-          <p className="text-slate-500 dark:text-slate-500 text-sm mt-1">Computer Engineering @ Boston University</p>
+          <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Platform Engineer @ Livelo · Computer Engineering @ Boston University</p>
         </div>
 
         <div className="flex gap-8 text-sm text-slate-600 dark:text-slate-400">
@@ -17,7 +17,7 @@ export default function Footer() {
           <Link href="/projects" className="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</Link>
         </div>
 
-        <div className="text-slate-500 text-xs text-center md:text-right">
+        <div className="text-slate-600 dark:text-slate-400 text-xs text-center md:text-right">
           <p>© 2026 Jatin Punjabi. All rights reserved.</p>
           <p className="mt-1">Built with Next.js, React, and Tailwind CSS</p>
         </div>
