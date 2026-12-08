@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MotionProvider from "@/components/MotionProvider";
+import { Schibsted_Grotesk } from "next/font/google";
+import Nav from "@/components/Nav";
+import { MotionRoot } from "@/components/motion";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s | Jatin Punjabi" },
+  title: site.title,
   description: site.description,
   alternates: { canonical: "/" },
   icons: {
@@ -49,30 +47,27 @@ const personJsonLd = {
   sameAs: [site.github, site.linkedin],
 };
 
-const themeScript = `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="en" className={schibsted.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
+        <noscript>
+          <style>{"[data-m]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
+        </noscript>
       </head>
-      <body className={`antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors duration-300`} suppressHydrationWarning>
-        <MotionProvider>
-          <Navbar />
-          <main>
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+      <body className="font-sans text-base antialiased">
+        <MotionRoot>
+          <Nav />
+          <main>{children}</main>
+        </MotionRoot>
       </body>
     </html>
   );
