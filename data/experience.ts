@@ -70,16 +70,14 @@ export const experiences: ExperienceEntry[] = [
   {
     role: "Co-Director",
     company: "BostonHacks",
-    period: "Dec 2026 – present",
+    period: "Jan 2025 – present",
     group: "leadership",
-    bullets: ["Co-lead planning and execution of Boston University's largest annual hackathon, an event for 300+ students."],
-  },
-  {
-    role: "Logistics Team",
-    company: "BostonHacks",
-    period: "Jan 2025 – Dec 2026",
-    group: "leadership",
+    roles: [
+      { title: "Co-Director", period: "Dec 2026 – present" },
+      { title: "Logistics Team", period: "Jan 2025 – Dec 2026" },
+    ],
     bullets: [
+      "Co-lead planning and execution of Boston University's largest annual hackathon, an event for 300+ students.",
       "Authored the minute-by-minute Run of Show for the Fall 2025 hackathon with 300+ students, and hosted a mini-hackathon in the spring.",
     ],
   },
