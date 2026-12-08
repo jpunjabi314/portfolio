@@ -7,7 +7,7 @@ import { Heading, Rise } from "./motion";
 
 const bio = [
   "I am majoring in Computer Engineering at Boston University, with a concentration in Machine Learning and a minor in Business Administration & Management. I am passionate about building innovative projects that bridge the gap between technical complexity and real-world impact.",
-  "My experience spans software development, hardware engineering, and advanced research. Currently, I work as a Platform Engineer at Livelo, where I am working on software to improve the customer experience.",
+  "My experience spans software development, hardware engineering, and advanced research.",
 ];
 
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
