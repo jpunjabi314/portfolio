@@ -11,7 +11,7 @@ export const experiences: ExperienceEntry[] = [
   {
     role: "Software Developer Intern",
     company: "IBM",
-    period: "Incoming summer 2027",
+    period: "Incoming Summer 2027",
     group: "incoming",
     bullets: [],
   },
