@@ -53,7 +53,7 @@ function Card({ project, index, total, progress }: { project: Project; index: nu
             alt={`${project.title} screenshot`}
             fill
             sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className={`object-cover transition-transform duration-700 group-hover:scale-105 ${project.imageLeft ? "origin-left object-left-top" : "object-top"}`}
           />
         </div>
       </motion.article>
