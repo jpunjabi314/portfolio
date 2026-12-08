@@ -1,17 +1,21 @@
+export const categories = ["Livelo", "ML and systems", "Hardware", "Web apps"] as const;
+
 export type Project = {
+  id: string;
+  category: (typeof categories)[number];
   title: string;
   summary: string;
   bullets: string[];
   image: string;
-  imagePosition?: "top" | "center";
   tags: string[];
   link?: string;
   linkLabel?: string;
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
+    id: "booking",
+    category: "Livelo",
     title: "Livelo Booking Widget",
     summary: "Live production booking widget for Livelo, built solo during my internship and serving 50+ locations.",
     bullets: [
@@ -24,16 +28,17 @@ export const projects: Project[] = [
     image: "/images/booking-widget.png",
     tags: ["React", "TypeScript", "Vite", "Supabase", "Deno Edge Functions", "Auth0", "Stripe", "Postmark", "Mezmo", "Vercel"],
     link: "https://booking.livelo.cc/sydney",
-    featured: true,
   },
   {
+    id: "admin",
+    category: "Livelo",
     title: "Livelo Admin Site",
     summary: "Internal admin dashboard for Livelo's multi-city bike-rental operations, built to match a locked design mockup pixel-for-pixel.",
     bullets: [
       "Order management: list, detail, status lifecycle, cancellations, and New/Edit Order wizards.",
       "Product/variant/fleet-unit catalogue with ROI tracking.",
       "Full location configuration (delivery, pickup, couriers, guides, commissions), plus events and special dates, dashboards, and reports.",
-      "Live chat/inbox spanning admin, partner, guide, and customer roles planned for the final phase.",
+      "Live chat and inbox spanning admin, partner, guide, and customer roles.",
       "Integrates Stripe, Postmark, Twilio, and Nominatim, with role-based access for admin/partner/investor/guide staff.",
       "Built in phases against a real Supabase schema, each verified live before moving on. Internal tool under NDA.",
     ],
@@ -41,6 +46,8 @@ export const projects: Project[] = [
     tags: ["Next.js", "React", "TypeScript", "Supabase", "Stripe", "Postmark", "Twilio", "Nominatim"],
   },
   {
+    id: "portal",
+    category: "Livelo",
     title: "Livelo Customer Portal",
     summary: "Production self-service portal built solo, end-to-end, replacing a support-inbox-only experience with a full app backed by live data.",
     bullets: [
@@ -52,12 +59,13 @@ export const projects: Project[] = [
       "~18 Supabase Edge Functions (Deno) share a hand-rolled, enumeration-safe auth layer; strict TypeScript, ESLint, and Vitest with a clean CI pipeline.",
       "Built strictly against the real Postgres schema. UI with no real backend (e.g. change password) was omitted rather than shipped as a dead button.",
     ],
-    image: "/images/my-livelo.png",
+    image: "/images/my-livelo-app.png",
     tags: ["React", "TypeScript", "Vite", "React Router", "Supabase", "Deno Edge Functions", "Auth0", "Ably", "Tailwind CSS"],
     link: "https://my.livelo.cc",
-    featured: true,
   },
   {
+    id: "noogie",
+    category: "ML and systems",
     title: "Noogie – Best Design @ PennApps XXVI",
     summary: "AI-powered news platform delivering unbiased summaries and interactive visualizations, built with a team of 3.",
     bullets: [
@@ -68,9 +76,10 @@ export const projects: Project[] = [
     image: "/images/noogie.png",
     tags: ["Python", "TypeScript", "React", "Supabase", "d3.js", "OpenAI API"],
     link: "https://github.com/ruslannnn2/noogie",
-    featured: true,
   },
   {
+    id: "deepverify",
+    category: "ML and systems",
     title: "DeepVerify",
     summary: "Backend proxy that intercepts media in transit and flags deepfakes with a live authenticity score before content reaches users.",
     bullets: [
@@ -84,6 +93,8 @@ export const projects: Project[] = [
     link: "https://github.com/jpunjabi314/deep-verify",
   },
   {
+    id: "plotter",
+    category: "ML and systems",
     title: "Global Origins Plotter",
     summary: "Qt-based map app that plots where people come from on an interactive world map.",
     bullets: [
@@ -95,6 +106,8 @@ export const projects: Project[] = [
     link: "https://github.com/jpunjabi314/Global-Origins-Plotter",
   },
   {
+    id: "sorter",
+    category: "Hardware",
     title: "Color Sorter",
     summary: "Fully automated candy-sorting device (\"Robo Rainbow\") built with a team of 4 for an engineering design course, delivered within a $200 budget.",
     bullets: [
@@ -105,12 +118,13 @@ export const projects: Project[] = [
       "Evaluated honestly: accuracy held for about the first minute, then degraded as the motors ran and became unstable by 4 minutes. The report analyzes why and proposes fixes.",
     ],
     image: "/images/sorter.jpeg",
-    imagePosition: "center",
     tags: ["C++", "Arduino", "CAD", "TinkerCad", "3D Printing"],
     link: "/reports/color-sorter-report.pdf",
     linkLabel: "View Project Report",
   },
   {
+    id: "sensor",
+    category: "Hardware",
     title: "Temperature Sensor Box",
     summary: "Room temperature monitor with a live LCD readout and an alarm outside an 80ºF–90ºF comfort range, designed and built end-to-end.",
     bullets: [
@@ -121,12 +135,13 @@ export const projects: Project[] = [
       "An introduction to engineering practice: sketching, CAD, soldering, circuit assembly, and microcontroller programming.",
     ],
     image: "/images/tempsensor.png",
-    imagePosition: "center",
     tags: ["Arduino", "C++", "OnShape", "Circuit Design", "Soldering"],
     link: "/reports/temperature-sensor-box-report.pdf",
     linkLabel: "View Project Report",
   },
   {
+    id: "typing",
+    category: "Web apps",
     title: "Typing Wars",
     summary: "Single- and multi-player typing game with real-time scoring and AI-powered feedback.",
     bullets: [
@@ -139,6 +154,8 @@ export const projects: Project[] = [
     link: "https://github.com/jpunjabi314/TypingWars",
   },
   {
+    id: "eduquest",
+    category: "Web apps",
     title: "EduQuest",
     summary: "Classroom engagement platform where teachers reward students to boost participation.",
     bullets: [
@@ -150,3 +167,9 @@ export const projects: Project[] = [
     link: "https://github.com/jpunjabi314/eduquest",
   },
 ];
+
+export function project(id: string): Project {
+  const found = projects.find((p) => p.id === id);
+  if (!found) throw new Error(`Unknown project: ${id}`);
+  return found;
+}

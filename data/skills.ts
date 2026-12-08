@@ -1,14 +1,18 @@
 export const skillGroups = [
   {
-    title: "Programming Languages",
+    title: "Languages",
     skills: ["Python", "JavaScript", "TypeScript", "Java", "C/C++", "Rust", "Swift", "HTML", "CSS", "MATLAB", "Bash/Zsh"],
   },
   {
-    title: "Frameworks & Tech",
-    skills: ["Node.js", "Express.js", "React", "Next.js", "Firebase", "Cloud Firestore", "SciKit-Learn", "OpenAI API", "Arduino"],
+    title: "Frameworks",
+    skills: ["React", "Next.js", "Node.js", "Express.js", "WebAssembly", "SciKit-Learn", "OpenAI API", "Arduino"],
   },
   {
-    title: "Developer Tools",
-    skills: ["Git/GitHub", "VS Code", "Xcode", "PyCharm", "IntelliJ", "Vercel", "OnShape", "Figma", "Jira", "ServiceNow", "Microsoft Office", "Claude Code", "Cursor"],
+    title: "Data and services",
+    skills: ["AWS", "Supabase", "Postgres", "Firebase", "Cloud Firestore", "Stripe", "Auth0", "Ably", "Cloudflare Workers"],
+  },
+  {
+    title: "Tools",
+    skills: ["Git/GitHub", "Vercel", "Figma", "Jira", "OnShape", "ServiceNow", "Claude Code", "Cursor"],
   },
 ];

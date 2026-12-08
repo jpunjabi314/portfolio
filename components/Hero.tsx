@@ -1,79 +1,97 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Terminal as TerminalIcon, Mail, ArrowRight, FileText } from "lucide-react";
-import Terminal from "./Terminal";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { site } from "@/data/site";
+import { Magnetic } from "./motion";
 
-const GithubIcon = ({ size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-);
+const ease = [0.16, 1, 0.3, 1] as const;
 
-const LinkedinIcon = ({ size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-);
+function Letters({ word, delay }: { word: string; delay: number }) {
+  return (
+    <span aria-hidden="true" className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
+      {word.split("").map((letter, i) => (
+        <motion.span
+          data-m
+          key={i}
+          className="inline-block"
+          initial={{ y: "110%", rotate: 8 }}
+          animate={{ y: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: delay + i * 0.05, ease }}
+        >
+          {letter}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+const ticker = [
+  "Cut monthly software cost from $1,800 to $150",
+  "Platforms used by 50+ partner locations",
+  "94% deepfake recall with DeepVerify",
+  "Best Design at PennApps XXVI",
+];
 
 export default function Hero() {
-  const [showTerminal, setShowTerminal] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const nameX = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -160]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 128]);
 
   return (
-    <section id="hero" className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-12 overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      
-      <div className="container mx-auto px-6 z-10 flex flex-col items-center justify-center min-h-[500px]">
-        <AnimatePresence mode="wait">
-          {!showTerminal ? (
-            <motion.div key="bio" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col items-center text-center max-w-3xl">
-              <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-8 rounded-full border-2 border-slate-200 dark:border-cyan-500/20 p-2 shadow-xl">
-                <div className="relative w-full h-full rounded-full overflow-hidden">
-                  <Image
-                    src="/images/profile-icon.jpg"
-                    alt="Jatin Punjabi"
-                    fill
-                    sizes="(min-width: 768px) 160px, 128px"
-                    className="object-cover"
-                    unoptimized
-                    priority
-                  />
-                </div>
-              </div>
-              
-              <h1 className="text-5xl md:text-8xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">Jatin Punjabi</h1>
-              <p className="text-2xl md:text-3xl text-slate-700 dark:text-slate-300 mb-2 font-light leading-relaxed">
-                {site.role} @ <span className="text-slate-900 dark:text-white font-semibold">{site.company}</span>
-              </p>
-              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 font-light leading-relaxed">
-                Computer Engineering Student @ <span className="text-slate-900 dark:text-white font-medium">Boston University</span>
-              </p>
+    <div ref={ref} className="pt-16">
+      <div className="grid min-h-[calc(100svh-128px)] items-center gap-12 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-24">
+        <motion.div data-m style={{ x: nameX }}>
+          <h1 aria-label={site.name} className="text-display font-extrabold text-ink">
+            <Letters word="Jatin" delay={0.1} />
+            <Letters word="Punjabi" delay={0.35} />
+          </h1>
+          <motion.div data-m initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7, ease }}>
+            <p className="mt-8 max-w-[48ch] text-xl text-body">Incoming at John Hancock and IBM. Computer engineering at Boston University.</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Magnetic>
+                <a href="#projects" className="block rounded-sm bg-cobalt px-8 py-4 font-bold text-page hover:bg-ink">See my projects</a>
+              </Magnetic>
+              <Magnetic>
+                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="block rounded-sm border border-ink px-8 py-4 font-bold text-ink hover:bg-ink hover:text-page">Open resume</a>
+              </Magnetic>
+            </div>
+          </motion.div>
+        </motion.div>
 
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
-                <Link href="/projects" className="group flex items-center gap-2 px-5 sm:px-7 py-3.5 bg-cyan-700 dark:bg-cyan-500 text-white dark:text-slate-950 font-bold rounded-xl hover:bg-cyan-800 dark:hover:bg-cyan-400 transition-all shadow-lg active:scale-95">
-                  View Projects <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 sm:px-7 py-3.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-bold rounded-xl hover:border-cyan-500/60 transition-all active:scale-95">
-                  <FileText size={18} /> Resume
-                </a>
-              </div>
-
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
-                <a href={`mailto:${site.email}`} className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><Mail size={16} /> Email</a>
-                <a href={site.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><GithubIcon size={16} /> GitHub</a>
-                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:border-cyan-500/50 transition-all"><LinkedinIcon size={16} /> LinkedIn</a>
-              </div>
-
-              <button onClick={() => setShowTerminal(true)} className="flex items-center gap-2 px-5 py-2.5 font-mono text-sm text-slate-600 dark:text-slate-400 border border-dashed border-slate-300 dark:border-white/20 rounded-xl hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/60 transition-all">
-                <TerminalIcon size={16} /> Launch Dev Terminal
-              </button>
-            </motion.div>
-          ) : (
-            <motion.div key="terminal" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} className="w-full flex justify-center">
-              <Terminal onExit={() => setShowTerminal(false)} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <motion.div data-m style={{ y: photoY }} className="relative order-first mr-6 w-[200px] lg:order-none lg:mr-0 lg:w-full">
+          <motion.div
+            data-m
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-6 translate-y-6 rounded-sm bg-cobalt"
+            initial={{ clipPath: "inset(100% 0 0 0)" }}
+            animate={{ clipPath: "inset(0% 0 0 0)" }}
+            transition={{ duration: 1, delay: 0.3, ease }}
+          />
+          <motion.div
+            data-m
+            className="relative aspect-[4/5] overflow-hidden rounded-sm"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: 1.1, delay: 0.55, ease }}
+          >
+            <Image src="/images/profile-icon.jpg" alt={site.name} fill sizes="400px" className="object-cover" unoptimized priority />
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+
+      <div className="marquee-row overflow-hidden bg-cobalt py-4 text-page">
+        <ul className="marquee flex w-max text-lg font-bold">
+          {[...ticker, ...ticker, ...ticker, ...ticker].map((item, i) => (
+            <li key={i} aria-hidden={i >= ticker.length} className="flex items-center gap-8 pr-8">
+              {item}
+              <span aria-hidden="true" className="h-2 w-2 bg-page" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
